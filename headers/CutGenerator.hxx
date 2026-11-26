@@ -42,7 +42,8 @@ public:
     {
         // ROOT formula parser does not support bitshift operations on floating-point variables.
         // Convert the shifted-threshold into the equivalent raw ADC threshold.
-        return TString::Format("(adc1 >= %f || adc2 >= %f)", CUT_adc_threshold * 16.0, CUT_adc_threshold * 16.0);
+        // L0 high tower is strictly greater: (adc >> 4) > threshold, i.e. adc >= (threshold + 1) * 16
+        return TString::Format("(adc1 >= %f || adc2 >= %f)", (CUT_adc_threshold + 1) * 16.0, (CUT_adc_threshold + 1) * 16.0);
     }
 
     static TString GetDZCut(Float_t CUT_DZ = 5.0)
